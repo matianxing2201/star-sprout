@@ -82,6 +82,45 @@ describe('应用冒烟测试', () => {
     wrapper.unmount()
   })
 
+  it('幼儿园英语入口可以打开字母启蒙页', async () => {
+    const { wrapper, router } = mountApp()
+    await visit(router, '/grades')
+
+    const kindergartenEntry = wrapper.findAll('a').find(link => link.text().includes('进入幼儿园'))
+    expect(kindergartenEntry, '幼儿园应当有独立学习阶段入口').toBeTruthy()
+
+    await kindergartenEntry!.trigger('click')
+    await vi.waitFor(() => {
+      expect(router.currentRoute.value.fullPath).toBe('/kindergarten')
+    })
+    await nextTick()
+
+    expect(wrapper.text()).toContain('幼儿园启蒙')
+    expect(wrapper.text()).toContain('英语字母训练营')
+    expect(wrapper.text()).toContain('故事表演')
+
+    const englishCourse = wrapper.findAll('a').find(link => link.text().includes('进入英语启蒙'))
+    expect(englishCourse, '幼儿园阶段应当提供英语字母课程入口').toBeTruthy()
+    await englishCourse!.trigger('click')
+    await vi.waitFor(() => {
+      expect(router.currentRoute.value.fullPath).toBe('/kindergarten/english')
+    })
+    await nextTick()
+
+    expect(wrapper.text()).toContain('英语字母训练营')
+
+    const startLetterA = wrapper.findAll('a').find(link => link.text().includes('开始 A 字母课'))
+    expect(startLetterA, '字母启蒙页应当提供 A 字母课程入口').toBeTruthy()
+    await startLetterA!.trigger('click')
+    await vi.waitFor(() => {
+      expect(router.currentRoute.value.fullPath).toBe('/kindergarten/english/letter/a')
+    })
+    await nextTick()
+
+    expect(wrapper.text()).toContain('Letter A')
+    wrapper.unmount()
+  })
+
   it('每一门示例课程都能进入课程地图并打开播放器首屏', async () => {
     const { wrapper, router } = mountApp()
 

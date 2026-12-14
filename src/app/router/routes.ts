@@ -4,7 +4,7 @@ import KidLayout from "@/app/layouts/KidLayout.vue";
 import { ROUTE_NAMES } from "./route-names";
 
 /**
- * 当前只保留年级大纲入口和学科分类大纲。
+ * 学习阶段入口单独呈现幼儿园启蒙；小学年级目录仍由 1—6 年级内容包驱动。
  */
 export const routes: RouteRecordRaw[] = [
   {
@@ -20,7 +20,34 @@ export const routes: RouteRecordRaw[] = [
         path: "grades",
         name: ROUTE_NAMES.grades,
         component: async () => import("@/pages/kid/GradesPage.vue"),
-        meta: { title: "年级大纲" },
+        meta: { title: "学习阶段" },
+      },
+      {
+        path: "kindergarten",
+        name: ROUTE_NAMES.kindergarten,
+        component: async () =>
+          import("@/pages/kid/KindergartenPage.vue"),
+        meta: { title: "幼儿园启蒙" },
+      },
+      {
+        path: "kindergarten/story",
+        name: ROUTE_NAMES.kindergartenStory,
+        component: async () => import("@/pages/kid/KindergartenStoryPage.vue"),
+        meta: { title: "故事表演 · 两只老鼠比胆子" },
+      },
+      {
+        path: "kindergarten/english",
+        name: ROUTE_NAMES.kindergartenEnglish,
+        component: async () =>
+          import("@/pages/kid/EnglishAlphabetIntroPage.vue"),
+        meta: { title: "幼儿园英语字母训练营" },
+      },
+      {
+        path: "kindergarten/english/letter/a",
+        name: ROUTE_NAMES.kindergartenEnglishAlphabetASample,
+        component: async () =>
+          import("@/pages/kid/EnglishAlphabetASamplePage.vue"),
+        meta: { title: "幼儿园英语字母 A 专题课" },
       },
       {
         path: "learn/:gradeId",
@@ -89,5 +116,12 @@ if (import.meta.env.DEV) {
     component: async () =>
       import("@/pages/dev/ChineseUnitTwoSamplePage.vue"),
     meta: { title: "语文第二单元互动样题" },
+  });
+  routes.push({
+    path: "/dev/english-alphabet-a-sample",
+    name: ROUTE_NAMES.englishAlphabetASampleDev,
+    component: async () =>
+      import("@/pages/kid/EnglishAlphabetASamplePage.vue"),
+    meta: { title: "英语字母 A 互动样课" },
   });
 }

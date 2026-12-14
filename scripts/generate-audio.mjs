@@ -133,7 +133,7 @@ function collectClips() {
     // 参数既可以是字面量，也可以是本文件里的字符串常量
     const asArg = raw => raw.startsWith('\'') ? raw.slice(1, -1) : constants.get(raw)
 
-    const callPattern = /audioText\(\s*('(?:[^'\\]|\\.)*'|[A-Za-z_$][\w$]*)\s*,\s*('(?:[^'\\]|\\.)*'|[A-Za-z_$][\w$]*)\s*(?:,\s*('(?:[^'\\]|\\.)*'|[A-Za-z_$][\w$]*)\s*)?\)/g
+    const callPattern = /audioText\(\s*('(?:[^'\\]|\\.)*'|[A-Za-z_$][\w$]*)\s*,\s*('(?:[^'\\]|\\.)*'|[A-Za-z_$][\w$]*)\s*(?:,\s*('(?:[^'\\]|\\.)*'|[A-Za-z_$][\w$]*)\s*)?,?\s*\)/g
 
     for (const m of source.matchAll(callPattern)) {
       const [rawId, rawText, rawStyle] = m.slice(1)

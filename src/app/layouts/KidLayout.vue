@@ -12,7 +12,7 @@ import { KIcon } from '@/ui'
  * 儿童端外壳
  * ========
  *
- * 当前只保留年级大纲入口和年级切换。
+ * 提供学习阶段入口、年级切换与儿童端导航。
  */
 const route = useRoute()
 const profile = useProfileStore()
@@ -22,10 +22,21 @@ const grade = computed(() => catalog.grade(profile.gradeId))
 
 /** 导航项：icon 取自语义图标词汇表，不再是 emoji */
 const NAV = [
-  { name: ROUTE_NAMES.grades, label: '年级大纲', icon: 'ladder' },
+  { name: ROUTE_NAMES.grades, label: '学习阶段', icon: 'ladder' },
 ] as const
 
-const activeName = computed(() => route.name === ROUTE_NAMES.categories ? ROUTE_NAMES.grades : route.name)
+const isKindergartenPage = computed(() => [
+  ROUTE_NAMES.kindergarten,
+  ROUTE_NAMES.kindergartenStory,
+  ROUTE_NAMES.kindergartenEnglish,
+  ROUTE_NAMES.kindergartenEnglishAlphabetASample,
+].some(name => route.name === name))
+
+const activeName = computed(() => {
+  const isLearningStagePage = route.name === ROUTE_NAMES.categories
+    || isKindergartenPage.value
+  return isLearningStagePage ? ROUTE_NAMES.grades : route.name
+})
 </script>
 
 <template>
@@ -44,8 +55,9 @@ const activeName = computed(() => route.name === ROUTE_NAMES.categories ? ROUTE_
           :to="{ name: ROUTE_NAMES.grades }"
           class="fx-tap flex items-center gap-1.5 rounded-chip border-2 border-line bg-surface px-3 py-1.5 shadow-press hover:border-line-strong"
         >
-          <KIcon v-if="grade" :name="grade.icon" size="sm" :tone="grade.tone" />
-          <span class="font-display text-base text-ink">{{ grade?.name }}</span>
+          <KIcon v-if="isKindergartenPage" name="plant" size="sm" tone="english" />
+          <KIcon v-else-if="grade" :name="grade.icon" size="sm" :tone="grade.tone" />
+          <span class="font-display text-base text-ink">{{ isKindergartenPage ? '幼儿园' : grade?.name }}</span>
         </RouterLink>
 
         <nav class="order-last flex w-full items-center gap-2 overflow-x-auto sm:order-none sm:w-auto">
@@ -64,7 +76,6 @@ const activeName = computed(() => route.name === ROUTE_NAMES.categories ? ROUTE_
             {{ item.label }}
           </RouterLink>
         </nav>
-
       </div>
     </header>
 
@@ -78,9 +89,16 @@ const activeName = computed(() => route.name === ROUTE_NAMES.categories ? ROUTE_
         星芽 <span class="font-numeric text-[11px] tracking-[0.12em] text-ink-faint">StarSprout</span>
       </p>
       <div class="flex items-center gap-2 font-body text-xs text-ink-faint">
-        <span>年级</span><KIcon name="arrow-right" size="xs" />
-        <span>学科</span><KIcon name="arrow-right" size="xs" />
-        <span>学习重点</span>
+        <template v-if="isKindergartenPage">
+          <span>幼儿园</span><KIcon name="arrow-right" size="xs" />
+          <span>启蒙课程</span><KIcon name="arrow-right" size="xs" />
+          <span>互动故事</span>
+        </template>
+        <template v-else>
+          <span>年级</span><KIcon name="arrow-right" size="xs" />
+          <span>学科</span><KIcon name="arrow-right" size="xs" />
+          <span>学习重点</span>
+        </template>
       </div>
     </footer>
   </div>

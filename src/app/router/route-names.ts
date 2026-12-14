@@ -8,8 +8,15 @@
 export const ROUTE_NAMES = {
   /** 首页 / 学习世界 */
   home: "home",
-  /** 年级选择（成长阶梯） */
+  /** 学习阶段选择：幼儿园启蒙与小学年级 */
   grades: "grades",
+  /** 幼儿园英语字母启蒙 */
+  kindergarten: "kindergarten",
+  /** 幼儿园英语课程目录 */
+  kindergartenStory: "kindergarten-story",
+  kindergartenEnglish: "kindergarten-english",
+  /** 幼儿园英语字母 A 专题样课 */
+  kindergartenEnglishAlphabetASample: "kindergarten-english-alphabet-a-sample",
   /** 学习领域（二级分类） */
   categories: "categories",
   /** 学科题库 */
@@ -22,6 +29,8 @@ export const ROUTE_NAMES = {
   mathUnitTwoSample: "math-unit-two-sample",
   /** 仅开发环境：语文第二单元单题样例 */
   chineseUnitTwoSample: "chinese-unit-two-sample",
+  /** 仅开发环境：英语字母 A 专题样课预览 */
+  englishAlphabetASampleDev: "english-alphabet-a-sample-dev",
   /** 一年级上册数学第二单元互动练习 */
   mathUnitTwoPractice: "math-unit-two-practice",
   /** 课程地图（主题路径） */

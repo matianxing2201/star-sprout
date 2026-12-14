@@ -8,10 +8,10 @@ import { useCatalogStore, useProfileStore } from '@/stores'
 import { KButton, KIcon, KIconTile, KSectionTitle, KTag, TONE_ICONS } from '@/ui'
 
 /**
- * 年级大纲入口
+ * 学习阶段入口
  * ==================
  *
- * 选择年级后查看该阶段的学科分类、学习重点与能力范围。
+ * 先选择幼儿园启蒙或小学年级，再查看对应的学习内容。
  */
 const profile = useProfileStore()
 const catalog = useCatalogStore()
@@ -28,9 +28,35 @@ function enter(): void {
 <template>
   <div class="flex flex-col gap-8">
     <KSectionTitle
-      eyebrow="年级大纲"
-      title="按年级查看学习内容"
-      description="选择一个年级，查看对应的学科分类、学习重点和能力范围。"
+      eyebrow="学习阶段"
+      title="从适合的阶段开始探索"
+      description="幼儿园包含英语启蒙和故事表演；小学阶段可选择一年级到六年级的大纲。"
+      tone="star"
+    />
+
+    <section class="grid items-center gap-5 rounded-blob border-2 border-line bg-surface p-5 shadow-sticker sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:p-6">
+      <KIconTile icon="translate" tone="english" size="lg" />
+      <div>
+        <KTag tone="english" size="sm">
+          幼儿园 · 启蒙阶段
+        </KTag>
+        <h2 class="mt-2 font-display text-2xl text-ink">
+          从兴趣开始探索
+        </h2>
+        <p class="mt-1 max-w-2xl font-body text-sm leading-relaxed text-ink-soft">
+          英语启蒙和故事表演作为两门独立课程，集中放在幼儿园学习空间。
+        </p>
+      </div>
+      <KButton :to="{ name: ROUTE_NAMES.kindergarten }" tone="english" size="lg">
+        进入幼儿园
+        <KIcon name="arrow-right" size="sm" />
+      </KButton>
+    </section>
+
+    <KSectionTitle
+      eyebrow="小学阶段"
+      title="一年级到六年级"
+      description="选择年级，查看对应的学科分类、学习重点和能力范围。"
       tone="star"
     />
 
@@ -73,7 +99,7 @@ function enter(): void {
       </div>
 
       <div class="rounded-blob border-2 border-line bg-surface p-6 shadow-sticker">
-          <p class="font-body text-xs font-bold tracking-[0.2em] text-ink-faint uppercase">
+        <p class="font-body text-xs font-bold tracking-[0.2em] text-ink-faint uppercase">
           本年级大纲
         </p>
 
