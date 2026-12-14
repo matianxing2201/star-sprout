@@ -209,7 +209,7 @@ const curriculum = {
   familyPractice: string
   cards: Array<{ icon: string, name: string, detail: string }>
   diagnostic: DiagnosticItem[]
-  activity: 'match' | 'air' | 'poem'
+  activity: 'match' | 'air'
   actionItems: ActionItem[]
   challenges: QuizItem[]
 }>
@@ -385,7 +385,7 @@ function advance(): void {
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <KTag tone="think" size="sm">
-              {{ config.activity === 'poem' ? '诗句接龙' : config.activity === 'air' ? '口型和气流实验' : '字形配对' }}
+              {{ config.activity === 'air' ? '口型和气流实验' : '字形配对' }}
             </KTag><h4 class="mt-2 font-display text-xl text-ink">
               {{ currentActivity.prompt }}
             </h4>
@@ -399,7 +399,7 @@ function advance(): void {
             【家长说】{{ currentActivity.prompt }}
           </p>
           <p class="mt-2 rounded-tile bg-language-soft p-3 font-display text-base text-language-deep">
-            【孩子操作】{{ config.activity === 'air' ? '先按提示读一读，再选择观察结果。' : config.activity === 'poem' ? '按顺序读一遍，再点下一句。' : '读出提示里的字，再点击对应的韵母。' }}
+            【孩子操作】{{ config.activity === 'air' ? '先按提示读一读，再选择观察结果。' : '认真看一看提示，再选择对应的答案。' }}
           </p>
           <div class="mt-4 grid grid-cols-2 gap-2">
             <button
